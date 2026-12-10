@@ -1,0 +1,30 @@
+# The human owns every external action: push, PR, merge, release, deploy.
+prefix_rule(
+    pattern = ["git", "push"],
+    decision = "forbidden",
+    justification = "External action: prepare the branch and hand the push to the human.",
+    match = ["git push origin main", "git push"],
+    not_match = ["git status"],
+)
+prefix_rule(
+    pattern = ["gh", "pr", ["create", "merge", "close", "edit", "review", "comment"]],
+    decision = "forbidden",
+    justification = "Pull requests are opened and merged by the human.",
+    match = ["gh pr create --fill", "gh pr merge 12"],
+    not_match = ["gh pr view 12"],
+)
+prefix_rule(
+    pattern = ["gh", "pr", ["view", "list", "diff", "checks"]],
+    decision = "allow",
+    justification = "Read-only PR inspection.",
+)
+prefix_rule(
+    pattern = ["npm", "audit"],
+    decision = "prompt",
+    justification = "Network access to the npm registry.",
+)
+prefix_rule(
+    pattern = ["npm", "run", "deploy:staging"],
+    decision = "prompt",
+    justification = "A deploy is an external action: the human confirms it.",
+)

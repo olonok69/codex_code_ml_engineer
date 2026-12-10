@@ -1,0 +1,26 @@
+# Permission postures for ~/.codex/config.toml (or a trusted .codex/config.toml).
+# Verified to parse with `codex doctor` on 0.175.0 (sandbox + approvals); profiles: [docs].
+
+# 1) Interactive default for the methodology
+approval_policy = "on-request"     # the model asks before leaving the sandbox
+sandbox_mode = "workspace-write"   # edits inside the workspace; .git/.agents/.codex stay read-only
+
+[sandbox_workspace_write]
+network_access = false
+
+# 2) A named permission profile (newer surface): select with default_permissions
+# default_permissions = "project-edit"
+#
+# [permissions.project-edit]
+# extends = ":workspace"
+#
+# [permissions.project-edit.filesystem.":workspace_roots"]
+# "." = "write"
+# "**/*.env" = "deny"
+#
+# [features]
+# network_proxy = true               # domain rules are enforced only with the proxy on
+# [permissions.project-edit.network]
+# enabled = true
+# [permissions.project-edit.network.domains]
+# "registry.npmjs.org" = "allow"

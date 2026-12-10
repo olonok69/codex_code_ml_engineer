@@ -1,0 +1,6 @@
+# Temporary override (rename to AGENTS.override.md to activate; delete when done)
+
+In a directory, AGENTS.override.md replaces AGENTS.md. Use it for a short-lived instruction such as a
+release freeze, then remove it: an override you forget is a rule nobody remembers writing.
+
+- Release freeze until Friday: no dependency upgrades, no refactors. Bug fixes only, each with a test.

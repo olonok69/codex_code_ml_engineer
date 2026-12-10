@@ -1,0 +1,20 @@
+# This course repo's own Codex project config. Loads only after you trust the folder.
+# Teaching copy with comments: docs/ai-agents-code-methodology/codex/config.toml.example
+
+approval_policy = "on-request"
+sandbox_mode = "workspace-write"
+
+[sandbox_workspace_write]
+network_access = false
+
+[mcp_servers.context7]
+command = "npx"
+args = ["-y", "@upstash/context7-mcp"]
+
+[mcp_servers.playwright]
+command = "npx"
+args = ["-y", "@playwright/mcp@latest"]
+enabled = false   # turn on for the preview demo (slide on MCP)
+
+[agents]
+max_concurrent_threads_per_session = 4
