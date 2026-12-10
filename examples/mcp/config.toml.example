@@ -1,0 +1,27 @@
+# MCP servers for Codex: ~/.codex/config.toml or a trusted <repo>/.codex/config.toml.
+
+[mcp_servers.context7]
+command = "npx"
+args = ["-y", "@upstash/context7-mcp"]
+
+[mcp_servers.playwright]
+command = "npx"
+args = ["-y", "@playwright/mcp@latest"]
+startup_timeout_sec = 30
+
+[mcp_servers.codegraph]
+command = "codegraph"
+args = ["serve", "--mcp", "--path", "/ABSOLUTE/PATH/TO/REPO"]
+required = true            # codex exec fails fast if the method's index is missing
+
+[mcp_servers.serena]
+command = "uvx"
+args = ["--from", "git+https://github.com/oraios/serena", "serena", "start-mcp-server",
+        "--context", "codex", "--project", "/ABSOLUTE/PATH/TO/REPO"]
+enabled_tools = ["find_symbol", "find_referencing_symbols", "get_symbols_overview"]
+
+# Remote server with a token from the environment (never inline the secret):
+# [mcp_servers.tracker]
+# url = "https://mcp.example.com/mcp"
+# bearer_token_env_var = "TRACKER_MCP_TOKEN"
+# default_tools_approval_mode = "prompt"

@@ -1,0 +1,40 @@
+# Codex project config for the methodology. Copy to <repo>/.codex/config.toml.
+# Project config loads ONLY when the project is trusted (Codex asks on first run, or
+# `codex exec --trust`). Verified against Codex CLI 0.175.0 (2026-12-10).
+
+# Default posture for interactive work: edits inside the workspace, the model asks
+# before anything that leaves it. `.git`, `.agents` and `.codex` stay read-only in the
+# workspace profile, so the agent cannot rewrite its own guard rails.
+approval_policy = "on-request"
+sandbox_mode = "workspace-write"
+
+# Instructions: AGENTS.md is the always-on onboarding (32 KiB cap by default).
+project_doc_max_bytes = 32768
+
+[sandbox_workspace_write]
+network_access = false
+
+# The method's tools speak MCP. Absolute path for CodeGraph: re-pin it per machine.
+[mcp_servers.codegraph]
+command = "codegraph"
+args = ["serve", "--mcp", "--path", "/ABSOLUTE/PATH/TO/REPO"]
+startup_timeout_sec = 20
+
+[mcp_servers.serena]
+command = "uvx"
+args = ["--from", "git+https://github.com/oraios/serena", "serena", "start-mcp-server",
+        "--context", "codex", "--project", "/ABSOLUTE/PATH/TO/REPO"]
+# Navigation only: the edits go through apply_patch, where hooks and review see them.
+enabled_tools = ["find_symbol", "find_referencing_symbols", "get_symbols_overview"]
+
+[mcp_servers.context7]
+command = "npx"
+args = ["-y", "@upstash/context7-mcp"]
+
+[mcp_servers.playwright]
+command = "npx"
+args = ["-y", "@playwright/mcp@latest"]
+
+# Subagents: keep fan-out small and explicit.
+[agents]
+max_concurrent_threads_per_session = 4
